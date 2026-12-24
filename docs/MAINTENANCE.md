@@ -19,7 +19,8 @@
 | 页脚版权行 | `src/components/Contact.jsx` | `contact__footer-left` 里的文字 |
 | 成长日志（PLAYER LOG） | `src/data/portfolio.js` | `profile.timeline` |
 | 作品卡片（第 1 张个人网站） | `src/data/portfolio.js` | `works` 数组第 1 项（`title`、`titleCn`、`desc`、`tags`） |
-| 团队项目卡（第 2 张 C 语言刷题站） | `src/data/portfolio.js` | `works` 数组第 2 项（`kind: 'external'`，含 `quizUrl`、`liveUrl`、`repoUrl` 三个弹窗外链） |
+| 团队项目卡（第 2 张 C 语言刷题站） | `src/data/portfolio.js` | `works` 数组第 2 项（`kind: 'external'`，含 `quizUrl`、`repoUrl` 弹窗外链） |
+| 导航站首页 UI 主题卡（第 3 张） | `src/data/portfolio.js` | `works` 数组第 3 项（`kind: 'external'`，含 `liveUrl`、`repoUrl` 弹窗外链） |
 | 「未解锁存档」收尾卡 | `src/data/portfolio.js` | 无需手动维护：`labWorks` 会自动把它追加在 `works` 末尾，编号和占列随作品数自动调整 |
 | 工具箱三张卡（日常在用/正在学/兴趣） | `src/data/portfolio.js` | `capabilities` 数组（改 `desc` 描述和 `tags` 标签） |
 | 底部 TOOLBELT 工具带 | `src/data/portfolio.js` | `toolchain` 数组 |
@@ -64,6 +65,7 @@
 | `public/images/skin.png` / `cape.png` | 3D 人物皮肤与披风贴图 | Minecraft 原版皮肤尺寸（如 64×64），不要放大，保持像素锐利 |
 | `public/images/site-preview.jpg` | 实验室第 1 张网站截图 | 1440×810 左右的 JPG，质量 70–80，控制在 300KB 内 |
 | `public/images/reviewhub-preview.jpg` | 实验室第 2 张 C 语言刷题站截图（深色模式） | 1280×720 左右的 JPG，控制在 250KB 内 |
+| `public/images/reviewhub-nav-preview.jpg` | 实验室第 3 张导航站首页截图（深色模式） | 1440×900 左右的 JPG，控制在 250KB 内 |
 
 **换网站截图的方法**：截一张首屏图保存为 JPG，压缩到 300KB 以内，覆盖 `public/images/site-preview.jpg` 即可（文件名不变就不用改代码）。
 
