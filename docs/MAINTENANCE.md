@@ -40,14 +40,14 @@
   year: '2026',
   image: './images/xxx.jpg',
   ui: true, // 网页截图加这一行，保持平滑显示；像素画不要加
-  span: 'half',
+  span: 'third', // third=三列一排（当前常用）；half=半行；wide/tall/full 也可
   desc: '如实写清楚做了什么、自己负责哪部分。',
   tags: ['标签 A', '标签 B'],
   // external 可选：quizUrl / liveUrl / repoUrl，会显示为弹窗里的外链按钮
 }
 ```
 
-**「未解锁存档」会自动排在最后**，不用手动加：编号自动顺延到下一位，最后一行若空半行就补半行，否则独占整行。想改它的文案，编辑 `lockedSave` 即可；想临时不显示，把 `labWorks` 改回 `works` 导出。
+**「未解锁存档」会自动排在最后**，不用手动加：编号自动顺延到下一位；最后一行若正好空出半行（6 列）就补半行，其余情况独占整行收尾（当前 3 张三列作品 + 存档整行）。想改它的文案，编辑 `lockedSave` 即可；想临时不显示，把 `labWorks` 改回 `works` 导出。
 
 ### 想改颜色或字号？
 - 主题色变量在 `src/styles/base.css` 顶部的 `:root`（如克莱因蓝、文字色）。

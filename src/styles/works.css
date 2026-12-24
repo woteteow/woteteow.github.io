@@ -9,6 +9,7 @@
 .work-card--tall { grid-column: span 4; }
 .work-card--half { grid-column: span 6; }
 .work-card--full { grid-column: span 12; }
+.work-card--third { grid-column: span 4; }
 .work-card__media {
   position: relative;
   overflow: hidden;
@@ -168,6 +169,17 @@
 .work-card__meta p { margin: 0; font-size: 13px; color: var(--text-dim); }
 .work-card__tags { display: flex; gap: 18px; padding-top: 6px; white-space: nowrap; }
 .work-card__tags .mono-tag { font-size: 10px; }
+
+/* Narrow 3-up card: stack meta under the preview so nothing feels cramped */
+.work-card--third .work-card__meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 14px;
+}
+.work-card--third .work-card__meta h3 { font-size: 18px; }
+.work-card--third .work-card__meta p { font-size: 12.5px; }
+.work-card--third .work-card__tags { flex-wrap: wrap; gap: 12px; padding-top: 0; }
 
 /* Modal */
 .modal {

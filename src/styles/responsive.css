@@ -9,8 +9,9 @@
   .nav__links { display: none; }
   .profile__grid { grid-template-columns: 1fr; }
   .works__grid { grid-template-columns: 1fr; }
-  .work-card--wide, .work-card--tall, .work-card--half, .work-card--full { grid-column: span 1; }
-  .work-card--full .work-card__media--locked { aspect-ratio: 16 / 10; }
+  .work-card--wide, .work-card--tall, .work-card--half, .work-card--full, .work-card--third { grid-column: span 1; }
+  .work-card__media--locked,
+  .work-card--full .work-card__media--locked { aspect-ratio: auto; }
   .timeline__row { grid-template-columns: 1fr; gap: 8px; }
   .section { padding: 100px 0; }
 }

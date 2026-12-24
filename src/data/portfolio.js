@@ -58,7 +58,7 @@ export const works = [
     category: 'WEB / SELF-PROJECT',
     year: '2026',
     image: './images/site-preview.jpg',
-    span: 'half',
+    span: 'third',
     desc: '你正在看的这个网站，就是目前做出来、也敢直接给你看的东西。在 AI 协助下从零搭起 React + Three.js + GSAP：把 Minecraft 皮肤做成首屏会转的 3D 人物，做出鼠标碰得到的涟漪方块墙，再把开场和滚动的节奏一遍遍调顺。后面也想把 Blender / Mine-imator 做的东西搬进来。',
     tags: ['React', 'Three.js', 'GSAP', 'AI 协作搭建'],
   },
@@ -71,7 +71,7 @@ export const works = [
     year: '2026',
     image: './images/reviewhub-preview.jpg',
     ui: true,
-    span: 'half',
+    span: 'third',
     desc: '在同学自发维护的「暨南大学计科/软工复习资料导航」里，我用 AI 和素材搭出了自己的「C 语言期末刷题网站」：150 道课程练习题、3 套整卷、按题型专项、模拟考试和错题本，导航站首页标注的贡献者是 woteteow。属于学生自发维护的非官方项目，不代表学校或课程教师立场。',
     tags: ['C 语言', '在线刷题', '团队维护', 'GitHub Pages'],
     quizUrl: 'https://jnu-cs2026-reviewhub-team.github.io/jnu-cs2026-reviewhub/C%E8%AF%AD%E8%A8%80/woteteow/%E6%9C%9F%E6%9C%AB%E5%88%B7%E9%A2%98%E7%BD%91%E7%AB%99/quiz/',
@@ -86,7 +86,7 @@ export const works = [
     year: '2026',
     image: './images/reviewhub-nav-preview.jpg',
     ui: true,
-    span: 'half',
+    span: 'third',
     desc: '同学自发维护的「暨南大学计科/软工复习资料导航」首页，UI 主题是我参考 React Bits 的视觉方向、借 AI 辅助设计出来的：深色粒子波浪背景、三列资料卡和明暗双主题，页脚标注了 woteteow。导航站整体由团队一起维护，收录 C 语言、高数、线代三套复习资料；属于非官方项目，不代表学校或课程教师立场。',
     tags: ['UI 主题', 'AI 辅助设计', 'React Bits 参考', '明暗双主题'],
     liveUrl: 'https://jnu-cs2026-reviewhub-team.github.io/jnu-cs2026-reviewhub/',
@@ -110,15 +110,16 @@ const lockedSave = {
   tags: ['Blender', 'Mine-imator', '即梦', '剪映'],
 }
 
-const SPAN_COLUMNS = { wide: 8, tall: 4, half: 6, full: 12 }
+const SPAN_COLUMNS = { third: 4, tall: 4, half: 6, wide: 8, full: 12 }
 const filledInLastRow = works.reduce((sum, w) => sum + (SPAN_COLUMNS[w.span] ?? 6), 0) % 12
+const lockedNeedsHalf = (12 - filledInLastRow) % 12 === 6
 
 export const labWorks = [
   ...works,
   {
     ...lockedSave,
     id: String(works.length + 1).padStart(2, '0'),
-    span: filledInLastRow > 0 && filledInLastRow <= 6 ? 'half' : 'full',
+    span: lockedNeedsHalf ? 'half' : 'full',
   },
 ]
 
