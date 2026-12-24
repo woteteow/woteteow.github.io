@@ -20,11 +20,33 @@
 | 成长日志（PLAYER LOG） | `src/data/portfolio.js` | `profile.timeline` |
 | 作品卡片（第 1 张个人网站） | `src/data/portfolio.js` | `works` 数组第 1 项（`title`、`titleCn`、`desc`、`tags`） |
 | 团队项目卡（第 2 张 C 语言刷题站） | `src/data/portfolio.js` | `works` 数组第 2 项（`kind: 'external'`，含 `quizUrl`、`liveUrl`、`repoUrl` 三个弹窗外链） |
-| 想恢复「未解锁存档」卡 | `src/components/Works.jsx` + `src/data/portfolio.js` | 组件已保留 `kind: 'locked'` 分支，在 `works` 数组加一项即可 |
+| 「未解锁存档」收尾卡 | `src/data/portfolio.js` | 无需手动维护：`labWorks` 会自动把它追加在 `works` 末尾，编号和占列随作品数自动调整 |
 | 工具箱三张卡（日常在用/正在学/兴趣） | `src/data/portfolio.js` | `capabilities` 数组（改 `desc` 描述和 `tags` 标签） |
 | 底部 TOOLBELT 工具带 | `src/data/portfolio.js` | `toolchain` 数组 |
 | 底部社交链接（小红书/B站等） | `src/data/portfolio.js` | `socials` 数组，加一行 `{ label: 'BILIBILI', href: '你的链接' }` |
 | 导航栏菜单文字 | `src/data/portfolio.js` | `navItems` 数组（一般不用动） |
+
+### 新增一件 LAB 作品
+只往 `src/data/portfolio.js` 的 `works` 数组末尾追加一项，`id` 按 `01`、`02`、`03`… 顺写，截图放 `public/images/` 并用 `./images/xxx.jpg` 引用：
+
+```js
+{
+  id: '03',
+  kind: 'external', // 站内作品用 'site'，外链作品用 'external'
+  title: 'PROJECT TITLE',
+  titleCn: '中文副标题',
+  category: 'PERSONAL / SELF-PROJECT',
+  year: '2026',
+  image: './images/xxx.jpg',
+  ui: true, // 网页截图加这一行，保持平滑显示；像素画不要加
+  span: 'half',
+  desc: '如实写清楚做了什么、自己负责哪部分。',
+  tags: ['标签 A', '标签 B'],
+  // external 可选：quizUrl / liveUrl / repoUrl，会显示为弹窗里的外链按钮
+}
+```
+
+**「未解锁存档」会自动排在最后**，不用手动加：编号自动顺延到下一位，最后一行若空半行就补半行，否则独占整行。想改它的文案，编辑 `lockedSave` 即可；想临时不显示，把 `labWorks` 改回 `works` 导出。
 
 ### 想改颜色或字号？
 - 主题色变量在 `src/styles/base.css` 顶部的 `:root`（如克莱因蓝、文字色）。

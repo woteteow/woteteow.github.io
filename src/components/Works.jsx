@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { works } from '../data/portfolio'
+import { labWorks } from '../data/portfolio'
 import SectionHead from './SectionHead'
 import { Corners } from './VoxelMark'
 
@@ -28,7 +28,7 @@ function Works({ onJump }) {
         />
 
         <div className="works__grid">
-          {works.map((work, i) => (
+          {labWorks.map((work) => (
             <article
               key={work.id}
               className={`work-card work-card--${work.span}`}

@@ -48,7 +48,8 @@ export const profile = {
   ],
 }
 
-// 实验室记录：只放真正自己做的；本地练习还不好意思公开，用「未解锁存档」如实占位
+// 实验室记录：只放真正自己做的、也敢公开的作品。
+// 以后新增 LAB 项目，只往这个数组追加一项即可；「未解锁存档」会自动追加到最后，编号也会自动顺延。
 export const works = [
   {
     id: '01',
@@ -77,6 +78,34 @@ export const works = [
     quizUrl: 'https://jnu-cs2026-reviewhub-team.github.io/jnu-cs2026-reviewhub/C%E8%AF%AD%E8%A8%80/woteteow/%E6%9C%9F%E6%9C%AB%E5%88%B7%E9%A2%98%E7%BD%91%E7%AB%99/quiz/',
     liveUrl: 'https://jnu-cs2026-reviewhub-team.github.io/jnu-cs2026-reviewhub/',
     repoUrl: 'https://github.com/jnu-cs2026-reviewhub-team/jnu-cs2026-reviewhub',
+  },
+]
+
+// 自动追加在 LAB 末尾的「未解锁存档」：不需要手动维护，
+// 编号按真实作品数顺延；若最后一行还空半行就补半行，否则自己独占一整行。
+const lockedSave = {
+  kind: 'locked',
+  title: 'STILL COOKING…',
+  titleCn: '其他作品 · 暂时锁在本地文件夹',
+  category: 'LOCAL ARCHIVE',
+  year: '未解锁',
+  unlockHint: 'UNLOCK CONDITION / 练到敢发给朋友看',
+  descLines: [
+    '说实话，现在自己做的东西还挺粗糙的，自己回看都会忍不住皱眉，所以先不好意思摆出来了。',
+    '它们没有被删掉，只是暂时锁在本地文件夹里。等用 Blender、Mine-imator 和即梦慢慢练到满意，会在这里更新第一弹。',
+  ],
+  tags: ['Blender', 'Mine-imator', '即梦', '剪映'],
+}
+
+const SPAN_COLUMNS = { wide: 8, tall: 4, half: 6, full: 12 }
+const filledInLastRow = works.reduce((sum, w) => sum + (SPAN_COLUMNS[w.span] ?? 6), 0) % 12
+
+export const labWorks = [
+  ...works,
+  {
+    ...lockedSave,
+    id: String(works.length + 1).padStart(2, '0'),
+    span: filledInLastRow > 0 && filledInLastRow <= 6 ? 'half' : 'full',
   },
 ]
 

@@ -8,6 +8,7 @@
 .work-card--wide { grid-column: span 8; }
 .work-card--tall { grid-column: span 4; }
 .work-card--half { grid-column: span 6; }
+.work-card--full { grid-column: span 12; }
 .work-card__media {
   position: relative;
   overflow: hidden;
@@ -38,6 +39,7 @@
   justify-content: space-between;
   padding: 64px 34px 26px;
 }
+.work-card--full .work-card__media--locked { aspect-ratio: 21 / 6; }
 .work-card__media--locked::after { display: none; }
 .locked-card__top-tag {
   position: absolute;
