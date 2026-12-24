@@ -1,0 +1,92 @@
+/* ---------- Opening shutter ---------- */
+.intro-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #05060b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  will-change: transform;
+}
+.intro-shutter__inner {
+  width: min(560px, 80vw);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.intro-shutter__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+.intro-shutter__brand-mask { overflow: hidden; padding-bottom: 4px; }
+.intro-shutter__brand {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--text);
+}
+.intro-shutter__brand em { font-style: normal; color: var(--accent); }
+.intro-shutter__bar {
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+.intro-shutter__bar-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Player lab additions: NOW strip, skill status pills, modal action */
+.profile__now {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(58, 102, 255, 0.3);
+}
+.profile__now-tag {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  font-size: 10px;
+  color: #0b0e18;
+  background: var(--accent);
+  border-radius: 3px;
+  font-weight: 600;
+}
+.profile__now-text {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+.cap-card__meta-right { display: flex; align-items: center; gap: 14px; }
+.cap-card__level {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+  border: 1px solid rgba(58, 102, 255, 0.4);
+  background: rgba(58, 102, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.cap-card__level.is-learning {
+  color: #7ee2b8;
+  border-color: rgba(126, 226, 184, 0.35);
+  background: rgba(126, 226, 184, 0.08);
+}
+.modal__action { margin-top: 26px; }
+.contact__socials-note { color: var(--text-faint); }

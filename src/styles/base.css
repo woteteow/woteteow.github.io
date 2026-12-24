@@ -1,0 +1,82 @@
+/* ==========================================================================
+   TE_TTET — VISUAL / AI DESIGNER
+   Dark, restrained, Klein-blue voxel-accented portfolio. Desktop-first, 1700px shell.
+   ========================================================================== */
+
+:root {
+  --bg: #06070c;
+  --bg-elev: #0b0e18;
+  --bg-elev-2: #101526;
+  --line: rgba(210, 224, 255, 0.11);
+  --line-strong: rgba(210, 224, 255, 0.24);
+  --text: #eef2ff;
+  --text-dim: #8f99b4;
+  --text-faint: #5c6684;
+  --klein: #002fa7;
+  --accent: #3a66ff;
+  --accent-dim: rgba(0, 47, 167, 0.24);
+  --cyan: #6ba4ff;
+  --shell: 1700px;
+  --gutter: clamp(28px, 4.2vw, 72px);
+  --font-display: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', 'SFMono-Regular', monospace;
+  --font-cn: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-cn);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background-image: linear-gradient(rgba(255,255,255,0.014) 1px, transparent 1px);
+  background-size: 100% 4px;
+  opacity: 0.45;
+}
+
+button, a { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; padding: 0; }
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+::selection { background: var(--accent); color: #f4f7ff; }
+
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  background: var(--accent);
+  vertical-align: 1px;
+  box-shadow: 0 0 10px rgba(58, 102, 255, 0.6);
+}
