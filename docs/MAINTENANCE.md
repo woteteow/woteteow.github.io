@@ -18,8 +18,9 @@
 | 四个小指标（LV.18、在读、自学…） | `src/data/portfolio.js` | `profile.stats` |
 | 页脚版权行 | `src/components/Contact.jsx` | `contact__footer-left` 里的文字 |
 | 成长日志（PLAYER LOG） | `src/data/portfolio.js` | `profile.timeline` |
-| 作品卡片（第 1 张网站卡） | `src/data/portfolio.js` | `works` 数组第 1 项（`title`、`titleCn`、`desc`、`tags`） |
-| 「未解锁存档」卡（第 2 张） | `src/data/portfolio.js` | `works` 数组里 `kind: 'locked'` 的那一项 |
+| 作品卡片（第 1 张个人网站） | `src/data/portfolio.js` | `works` 数组第 1 项（`title`、`titleCn`、`desc`、`tags`） |
+| 团队项目卡（第 2 张 C 语言刷题站） | `src/data/portfolio.js` | `works` 数组第 2 项（`kind: 'external'`，含 `quizUrl`、`liveUrl`、`repoUrl` 三个弹窗外链） |
+| 想恢复「未解锁存档」卡 | `src/components/Works.jsx` + `src/data/portfolio.js` | 组件已保留 `kind: 'locked'` 分支，在 `works` 数组加一项即可 |
 | 工具箱三张卡（日常在用/正在学/兴趣） | `src/data/portfolio.js` | `capabilities` 数组（改 `desc` 描述和 `tags` 标签） |
 | 底部 TOOLBELT 工具带 | `src/data/portfolio.js` | `toolchain` 数组 |
 | 底部社交链接（小红书/B站等） | `src/data/portfolio.js` | `socials` 数组，加一行 `{ label: 'BILIBILI', href: '你的链接' }` |
@@ -40,6 +41,7 @@
 | `public/images/portrait.png` | 关于我肖像 + 皮肤粒子采样 | 竖图（当前 1000×1200），控制在 200KB 内 |
 | `public/images/skin.png` / `cape.png` | 3D 人物皮肤与披风贴图 | Minecraft 原版皮肤尺寸（如 64×64），不要放大，保持像素锐利 |
 | `public/images/site-preview.jpg` | 实验室第 1 张网站截图 | 1440×810 左右的 JPG，质量 70–80，控制在 300KB 内 |
+| `public/images/reviewhub-preview.png` | 实验室第 2 张 C 语言刷题站截图 | 1280×720 左右，控制在 250KB 内 |
 
 **换网站截图的方法**：截一张首屏图保存为 JPG，压缩到 300KB 以内，覆盖 `public/images/site-preview.jpg` 即可（文件名不变就不用改代码）。
 

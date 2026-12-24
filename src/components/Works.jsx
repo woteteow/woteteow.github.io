@@ -24,7 +24,7 @@ function Works({ onJump }) {
           num="02"
           en="LAB / SPAWN POINT"
           cn="实验室 · 作品与存档"
-          note="这里只放自己真正做出来、也敢拿给你看的东西。数量现在不多，剩下的还在慢慢练。"
+          note="这里只放自己真正动手做过、也敢拿给你看的东西——个人的、团队的一起记，剩下的还在慢慢练。"
         />
 
         <div className="works__grid">
@@ -67,7 +67,13 @@ function Works({ onJump }) {
                   aria-label={`查看项目：${work.title}`}
                   onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSelected(work)}
                 >
-                  <img src={work.image} alt={work.titleCn} loading="lazy" decoding="async" />
+                  <img
+                    src={work.image}
+                    alt={work.titleCn}
+                    className={work.ui ? 'ui-shot' : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="work-card__overlay" />
                   <div className="media-curtain" aria-hidden="true" />
                   <Corners />
@@ -97,7 +103,7 @@ function Works({ onJump }) {
               <span className="mono-tag">LAB LOG / {selected.id} — {selected.category}</span>
               <button className="modal__close" onClick={() => setSelected(null)}>CLOSE ✕</button>
             </div>
-            <img src={selected.image} alt={selected.titleCn} />
+            <img src={selected.image} alt={selected.titleCn} className={selected.ui ? 'ui-shot' : undefined} />
             <div className="modal__body">
               <div>
                 <h3>{selected.title}</h3>
@@ -118,6 +124,28 @@ function Works({ onJump }) {
                   <span>回到首屏实际体验</span>
                   <span className="btn__arrow">↑</span>
                 </button>
+              )}
+              {selected.kind === 'external' && (
+                <div className="modal__actions">
+                  {selected.quizUrl && (
+                    <a className="btn btn--solid modal__action" href={selected.quizUrl} target="_blank" rel="noopener noreferrer">
+                      <span>打开我做的 C 语言刷题站</span>
+                      <span className="btn__arrow">↗</span>
+                    </a>
+                  )}
+                  {selected.liveUrl && (
+                    <a className="btn btn--ghost modal__action" href={selected.liveUrl} target="_blank" rel="noopener noreferrer">
+                      <span>复习资料导航站</span>
+                      <span className="btn__arrow">↗</span>
+                    </a>
+                  )}
+                  {selected.repoUrl && (
+                    <a className="btn btn--ghost modal__action" href={selected.repoUrl} target="_blank" rel="noopener noreferrer">
+                      <span>GITHUB 仓库</span>
+                      <span className="btn__arrow">↗</span>
+                    </a>
+                  )}
+                </div>
               )}
             </div>
           </div>

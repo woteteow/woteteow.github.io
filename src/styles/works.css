@@ -221,3 +221,13 @@
   padding: 7px 11px;
   color: var(--cyan);
 }
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.modal__actions .modal__action { margin-top: 0; text-decoration: none; }
+/* UI screenshots stay smooth; pixel-art assets keep crisp nearest-neighbor rendering */
+.work-card__media img.ui-shot,
+.modal__panel img.ui-shot { image-rendering: auto; }
