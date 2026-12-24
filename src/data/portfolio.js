@@ -69,7 +69,7 @@ export const works = [
     titleCn: 'C 语言刷题站 · 暨大复习导航站',
     category: 'TEAM / STUDENT PROJECT',
     year: '2026',
-    image: './images/reviewhub-preview.png',
+    image: './images/reviewhub-preview.jpg',
     ui: true,
     span: 'half',
     desc: '在同学自发维护的「暨南大学计科/软工复习资料导航」里，我用 AI 和素材搭出了「C 语言期末刷题网站」：150 道课程练习题、3 套整卷、按题型专项、模拟考试和错题本，导航站首页标注的贡献者是 woteteow。现在也跟着一起维护这个导航站，和同学们的高数、线代习题集并列。属于学生自发维护的非官方项目，不代表学校或课程教师立场。',

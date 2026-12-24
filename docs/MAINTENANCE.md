@@ -41,7 +41,7 @@
 | `public/images/portrait.png` | 关于我肖像 + 皮肤粒子采样 | 竖图（当前 1000×1200），控制在 200KB 内 |
 | `public/images/skin.png` / `cape.png` | 3D 人物皮肤与披风贴图 | Minecraft 原版皮肤尺寸（如 64×64），不要放大，保持像素锐利 |
 | `public/images/site-preview.jpg` | 实验室第 1 张网站截图 | 1440×810 左右的 JPG，质量 70–80，控制在 300KB 内 |
-| `public/images/reviewhub-preview.png` | 实验室第 2 张 C 语言刷题站截图 | 1280×720 左右，控制在 250KB 内 |
+| `public/images/reviewhub-preview.jpg` | 实验室第 2 张 C 语言刷题站截图（深色模式） | 1280×720 左右的 JPG，控制在 250KB 内 |
 
 **换网站截图的方法**：截一张首屏图保存为 JPG，压缩到 300KB 以内，覆盖 `public/images/site-preview.jpg` 即可（文件名不变就不用改代码）。
 
