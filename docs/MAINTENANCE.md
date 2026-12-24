@@ -28,7 +28,7 @@
 | 导航栏菜单文字 | `src/data/portfolio.js` | `navItems` 数组（一般不用动） |
 
 ### 新增一件 LAB 作品
-只往 `src/data/portfolio.js` 的 `works` 数组末尾追加一项，`id` 按 `01`、`02`、`03`… 顺写，截图放 `public/images/` 并用 `./images/xxx.jpg` 引用：
+只往 `src/data/portfolio.js` 的 `works` 数组末尾追加一项，`id` 按 `01`、`02`、`03`… 顺写，截图放 `public/images/` 并压缩成 WebP（推荐，体积小 30–40%）后用 `./images/xxx.webp` 引用：
 
 ```js
 {
@@ -38,7 +38,7 @@
   titleCn: '中文副标题',
   category: 'PERSONAL / SELF-PROJECT',
   year: '2026',
-  image: './images/xxx.jpg',
+  image: './images/xxx.webp',
   ui: true, // 网页截图加这一行，保持平滑显示；像素画不要加
   span: 'third', // third=三列一排（当前常用）；half=半行；wide/tall/full 也可
   desc: '如实写清楚做了什么、自己负责哪部分。',
@@ -49,8 +49,10 @@
 
 **「未解锁存档」会自动排在最后**，不用手动加：编号自动顺延到下一位；最后一行若正好空出半行（6 列）就补半行，其余情况独占整行收尾（当前 3 张三列作品 + 存档整行）。想改它的文案，编辑 `lockedSave` 即可；想临时不显示，把 `labWorks` 改回 `works` 导出。
 
-### 想改颜色或字号？
+### 想改颜色、字号或字体？
 - 主题色变量在 `src/styles/base.css` 顶部的 `:root`（如克莱因蓝、文字色）。
+- 英文字体（Space Grotesk / JetBrains Mono，OFL 授权）已本地自托管在 `src/assets/fonts/`，@font-face 写在 `src/styles/fonts.css`，不依赖 Google Fonts 外链。
+- 首帧品牌兜底在 `public/boot.css` 与 `index.html` 的 `#boot`，只在 App JS 到达前显示，React 挂载后会自动替换。
 - 首屏样式去 `src/styles/hero.css`，卡片/作品样式去 `src/styles/works.css`，手机端适配去 `src/styles/responsive.css`。
 
 ---
@@ -63,11 +65,11 @@
 |---|---|---|
 | `public/images/portrait.png` | 关于我肖像 + 皮肤粒子采样 | 竖图（当前 1000×1200），控制在 200KB 内 |
 | `public/images/skin.png` / `cape.png` | 3D 人物皮肤与披风贴图 | Minecraft 原版皮肤尺寸（如 64×64），不要放大，保持像素锐利 |
-| `public/images/site-preview.jpg` | 实验室第 1 张网站截图 | 1440×810 左右的 JPG，质量 70–80，控制在 300KB 内 |
-| `public/images/reviewhub-preview.jpg` | 实验室第 2 张 C 语言刷题站截图（深色模式） | 1280×720 左右的 JPG，控制在 250KB 内 |
-| `public/images/reviewhub-nav-preview.jpg` | 实验室第 3 张导航站首页截图（深色模式） | 1440×900 左右的 JPG，控制在 250KB 内 |
+| `public/images/site-preview.webp` | 实验室第 1 张网站截图 | 1152×648 左右的 WebP，控制在 170KB 内 |
+| `public/images/reviewhub-preview.webp` | 实验室第 2 张 C 语言刷题站截图（深色模式） | 1280×720 左右的 WebP，控制在 60KB 内 |
+| `public/images/reviewhub-nav-preview.webp` | 实验室第 3 张导航站首页截图（深色模式） | 1440×900 左右的 WebP，控制在 70KB 内 |
 
-**换网站截图的方法**：截一张首屏图保存为 JPG，压缩到 300KB 以内，覆盖 `public/images/site-preview.jpg` 即可（文件名不变就不用改代码）。
+**换网站截图的方法**：截一张首屏图，用浏览器 Canvas 或在线工具导出 WebP（质量 75–82），覆盖 `public/images/site-preview.webp` 即可（文件名不变就不用改代码）。
 
 > 红线：不要把手机原图（动辄 3–5MB 的 PNG/HEIC）直接扔进 `public/images/`。先压成 JPG/WebP，否则首页加载会很慢。
 

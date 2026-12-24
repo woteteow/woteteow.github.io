@@ -41,7 +41,7 @@ function Profile() {
           <div className="profile__visual reveal">
             <BorderGlow {...GLOW_PROPS} borderRadius={20} className="profile-glow profile-glow--portrait">
               <div className="media-frame profile__portrait">
-                <img src="./images/portrait.png" alt={`${profile.nameCn || profile.name} 人物形象`} loading="lazy" decoding="async" />
+                <img src="./images/portrait.png" alt={`${profile.nameCn || profile.name} 人物形象`} loading="lazy" decoding="async" fetchpriority="low" />
                 <div className="media-curtain" aria-hidden="true" />
                 <span className="media-frame__badge">FIG. 01</span>
               </div>

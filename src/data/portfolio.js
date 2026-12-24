@@ -32,7 +32,7 @@ export const profile = {
     {
       period: '2026 · NOW',
       title: '搭起了这个个人网站',
-      desc: '在 AI 协作下从零跑通 React + Three.js：把 Minecraft 皮肤做成 3D 模型，加上波场涟漪和滚动动效，再一点点调到满意。',
+      desc: '在 AI 协作下从零跑通 React + WebGL：把 Minecraft 皮肤做成 3D 模型，加上波场涟漪和滚动动效，再一点点调到满意。',
     },
     {
       period: 'ONGOING',
@@ -57,10 +57,10 @@ export const works = [
     titleCn: '个人网站 · 目前敢拿出来的第一件作品',
     category: 'WEB / SELF-PROJECT',
     year: '2026',
-    image: './images/site-preview.jpg',
+    image: './images/site-preview.webp',
     span: 'third',
-    desc: '你正在看的这个网站，就是目前做出来、也敢直接给你看的东西。在 AI 协助下从零搭起 React + Three.js + GSAP：把 Minecraft 皮肤做成首屏会转的 3D 人物，做出鼠标碰得到的涟漪方块墙，再把开场和滚动的节奏一遍遍调顺。后面也想把 Blender / Mine-imator 做的东西搬进来。',
-    tags: ['React', 'Three.js', 'GSAP', 'AI 协作搭建'],
+    desc: '你正在看的这个网站，就是目前做出来、也敢直接给你看的东西。在 AI 协助下从零搭起 React + WebGL + GSAP：把 Minecraft 皮肤做成首屏会转的 3D 人物，做出鼠标碰得到的涟漪方块墙，再把开场和滚动的节奏一遍遍调顺。后面也想把 Blender / Mine-imator 做的东西搬进来。',
+    tags: ['React', 'WebGL', 'GSAP', 'AI 协作搭建'],
   },
   {
     id: '02',
@@ -69,7 +69,7 @@ export const works = [
     titleCn: 'C 语言刷题站 · 团队导航站里的练习站',
     category: 'TEAM / STUDENT PROJECT',
     year: '2026',
-    image: './images/reviewhub-preview.jpg',
+    image: './images/reviewhub-preview.webp',
     ui: true,
     span: 'third',
     desc: "此 ''C 语言期末刷题网站'' 是我并由ai辅助搭建而成，其内具有适量C练习题与相应的功能如:模拟考试，错题本，导航站首页标注的贡献者是 我woteteow",
@@ -84,7 +84,7 @@ export const works = [
     titleCn: '复习资料导航 · 团队项目的首页 UI 主题',
     category: 'TEAM / UI THEME',
     year: '2026',
-    image: './images/reviewhub-nav-preview.jpg',
+    image: './images/reviewhub-nav-preview.webp',
     ui: true,
     span: 'third',
     desc: '首发由我与室友维护的「复习资料导航」首页，UI 主题由我参考并借由 AI 辅助设计出来的：深色粒子波浪背景、主题切换，页脚标注了我 woteteow。此属于非官方项目，不代表学校或课程教师立场。',
@@ -157,7 +157,7 @@ export const capabilities = [
 // 底部工具带：只列真实在用的工具，网站技术如实标注是协作/摸索中
 export const toolchain = [
   '即梦 JIMENG', '剪映 JIANYING', 'BLENDER', 'MINE-IMATOR', 'WORKBUDDY',
-  '部分 AI 工具', 'AI 协作搭网站（摸索中）', 'THREE.JS（AI 协作中）',
+  '部分 AI 工具', 'AI 协作搭网站（摸索中）', 'WEBGL（AI 协作中）',
 ]
 
 // 只放真实点进去能找到你的主页链接！格式：{ label: '小红书', href: '你的主页链接' }

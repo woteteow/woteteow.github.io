@@ -122,8 +122,9 @@ export default function ParticleField() {
       }
       raf = requestAnimationFrame(tick)
       idleCleared = false
-      // Ease to 30fps in the transition band
-      if (scrollY > h * 1.05 && now - lastDraw < 32) return
+      // Ambient dust drifts slowly: 30fps is visually identical to 60 and frees
+      // half the 2D canvas cost while WebGPU background + WebGL avatar are running.
+      if (now - lastDraw < 32) return
       const dt = Math.min(64, now - last) / 16.6667
       last = now
       lastDraw = now

@@ -6,23 +6,14 @@
     <meta name="theme-color" content="#06070c" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>TE_TTET — NEW PLAYER LAB</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
+    <!-- 首帧兜底：App JS / 字体还没到时先显示品牌底，避免慢网白屏或黑屏空等 -->
+    <link rel="stylesheet" href="./boot.css" />
+    <!-- 人物贴图很小（<4KB），提前拉取，避免等主包到了才开始请求 -->
+    <link rel="preload" as="image" href="./images/skin.png" />
+    <link rel="preload" as="image" href="./images/cape.png" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div id="boot" aria-hidden="true">TE_TTET<span>.</span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -7,15 +7,25 @@ import DepthText from './DepthText'
 const VoxelAvatar3D = lazy(() => import('./VoxelAvatar3D'))
 
 // Probe for an actual WebGPU adapter BEFORE loading the ~230KB vgpu bundle.
-// navigator.gpu can exist even when no usable adapter/device is available.
+// navigator.gpu can exist even when no usable adapter/device is available;
+// some drivers also resolve requestAdapter very slowly, so race a short timeout
+// and fall back to the 2D canvas instead of leaving the hero background empty.
+const GPU_PROBE_TIMEOUT = 500
 let webgpuProbe = null
 function probeWebGPU() {
   if (typeof navigator === 'undefined' || !navigator.gpu) return Promise.resolve(false)
+  const conn = navigator.connection
+  // Skip the heavy WebGPU bundle on data-saver / very slow networks.
+  if (conn && (conn.saveData || /(^|-)(2g|slow-2g)$/.test(conn.effectiveType || ''))) {
+    return Promise.resolve(false)
+  }
   if (!webgpuProbe) {
-    webgpuProbe = navigator.gpu
+    const adapterProbe = navigator.gpu
       .requestAdapter({ powerPreference: 'low-power' })
       .then((adapter) => Boolean(adapter))
       .catch(() => false)
+    const timeout = new Promise((resolve) => setTimeout(() => resolve(false), GPU_PROBE_TIMEOUT))
+    webgpuProbe = Promise.race([adapterProbe, timeout])
   }
   return webgpuProbe
 }
@@ -113,7 +123,7 @@ function Hero({ onJump }) {
   const eyebrowRef = useRef(null)
   const reduceMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const introDelay = reduceMotion ? 0 : 920
+  const introDelay = reduceMotion ? 0 : 800
   const cityEn = (profile.location.split('/')[1] || profile.location).trim()
 
   useEffect(() => {

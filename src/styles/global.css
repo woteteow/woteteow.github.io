@@ -1,4 +1,5 @@
 /* 全站样式入口：按原始层叠顺序引入各模块（Vite 打包时会合并，import 顺序请勿调换） */
+@import './fonts.css';
 @import './base.css';
 @import './buttons.css';
 @import './particles.css';

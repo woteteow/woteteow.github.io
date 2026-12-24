@@ -76,7 +76,7 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
       introDoneRef.current?.()
     }
     // Hard wall-clock guarantee: never keep the user's scroll locked even if GSAP lagSmoothing slows the timeline.
-    const safetyTimer = setTimeout(finishIntro, 2400)
+    const safetyTimer = setTimeout(finishIntro, 2100)
 
     const ctx = gsap.context(() => {
       const q = gsap.utils.selector(appRef.current)
@@ -105,7 +105,7 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
         intro
           .to(shutterBrand, { yPercent: 0, duration: 0.7, ease: 'silk' }, 0)
           .to(shutterBar, { scaleX: 1, duration: 0.82, ease: 'power2.inOut' }, 0.02)
-          .to(shutterInner, { yPercent: -28, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0.68)
+          .to(shutterInner, { yPercent: -28, opacity: 0, duration: 0.4, ease: 'power2.in' }, 0.58)
           .to(
             shutter,
             {
@@ -121,11 +121,11 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
                 if (shutter) shutter.style.display = 'none'
               },
             },
-            0.84
+            0.72
           )
       }
 
-      const heroStart = initialHasIntro ? 0.92 : 0.15
+      const heroStart = initialHasIntro ? 0.80 : 0.15
       // DepthText handles its own extrusion grow; wrapper slides in cleanly without distorting 3D perspective
       depthItems.forEach((item, i) => {
         intro.to(
@@ -178,7 +178,7 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
       intro.add(() => {
         finishIntro()
         scheduleRefresh()
-      }, initialHasIntro ? 1.92 : 0.2)
+      }, initialHasIntro ? 1.80 : 0.2)
 
       // ---------- Section headers: big EN first, then CN + note ----------
       q('.section').forEach((section) => {

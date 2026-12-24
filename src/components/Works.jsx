@@ -73,6 +73,7 @@ function Works({ onJump }) {
                     className={work.ui ? 'ui-shot' : undefined}
                     loading="lazy"
                     decoding="async"
+                    fetchpriority="low"
                   />
                   <div className="work-card__overlay" />
                   <div className="media-curtain" aria-hidden="true" />

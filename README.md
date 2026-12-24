@@ -17,22 +17,23 @@
   2. 使用或传播个人身份相关内容与素材，包括但不限于个人介绍文案、肖像照片（`public/images/portrait.png`）、Minecraft 皮肤与披风贴图（`skin.png` / `cape.png`）、昵称 `Te_TTET`；
   3. 将本网站冒充为自己原创的作品，或用于任何商业用途。
 - **原创时间证明**：本项目的首次公开发布与历史修改记录均保存在本仓库的 Git Commit 记录及 GitHub Actions 部署记录中（含服务器时间戳），可作为原创权属凭证。
-- **第三方组件说明**：项目使用的 React、Three.js、GSAP 等第三方依赖遵循其各自原始许可证；首屏立体字等参考过公开前端效果的组件仅用于个人学习展示。
+- **第三方组件说明**：项目使用的 React、GSAP 等第三方依赖遵循其各自原始许可证；Space Grotesk / JetBrains Mono 字体采用 SIL OFL 授权并本地自托管（`src/assets/fonts/`）；首屏立体字等参考过公开前端效果的组件仅用于个人学习展示。
 
 ## 技术栈与构建产物
 
-- **源码层**：React 18（组件化封装）+ Vite 5（构建工具）+ GSAP（滚动与开场动效）+ Three.js（3D 体素人物）+ 自定义 WebGPU / Canvas 2D 涟漪背景。
+- **源码层**：React 18（组件化封装）+ Vite 5（构建工具）+ GSAP（滚动与开场动效）+ 自写轻量 WebGL（3D 体素人物，约 7.5KB）+ 自定义 WebGPU / Canvas 2D 涟漪背景。
 - **上线产物**：`npm run build` 后生成的 `dist/` 目录是**纯静态 `index.html` + `.css` + `.js` + 图片**，不需要 Node 后端，可直接托管在 GitHub Pages 等任何静态托管平台。
 - **路径策略**：`vite.config.js` 配置了 `base: './'`，所有静态图片使用 `./images/...` 相对路径，因此根域名（`xxx.github.io`）和子路径（`xxx.github.io/repo`）部署都不会丢资源。
 
 ## 目录结构与职责（低耦合分层）
 
 ```text
-├── index.html                     # HTML 入口（标题、favicon、字体非阻塞加载）
-├── vite.config.js                 # Vite 配置（相对 base、three/gsap 手动分包）
+├── index.html                     # HTML 入口（标题、favicon、首帧兜底、字体本地自托管）
+├── vite.config.js                 # Vite 配置（相对 base、gsap 手动分包）
 ├── package.json                   # 依赖与脚本命令
-├── public/                        # 原样拷贝到 dist 的静态资源（图片、favicon、.nojekyll）
-│   └── images/                    # 只放当前页面真正用到的图片（约 330KB）
+├── public/                        # 原样拷贝到 dist 的静态资源（图片、favicon、boot.css、.nojekyll）
+│   ├── images/                    # 只放当前页面真正用到的图片（WebP 预览约 260KB + 皮肤/肖像）
+│   └── boot.css                   # 首帧兜底样式（App JS 到达前先画品牌底）
 ├── src/
 │   ├── main.jsx                   # React 挂载点
 │   ├── App.jsx                    # 页面骨架、顶部导航进度条、滚动锁与分区组装
@@ -49,7 +50,7 @@
 │   │   ├── shapeWavesShaders.js   # WebGPU WGSL 着色器纯字符串模块
 │   │   ├── ShapeWavesFallback.jsx # Canvas 2D 降级版涟漪（无 WebGPU 环境自动使用）
 │   │   ├── DepthText.jsx          # 首屏多层 3D 立体字组件（含呼吸缩放支持）
-│   │   ├── VoxelAvatar3D.jsx      # Three.js 皮肤 UV 3D 人物（离屏自动停渲染）
+│   │   ├── VoxelAvatar3D.jsx      # 自写 WebGL 皮肤 UV 3D 人物（约 7.5KB，离屏自动停渲染）
 │   │   ├── BorderGlow.jsx         # 卡片边缘跟随辉光组件（含独立 CSS）
 │   │   └── VoxelMark.jsx          # 品牌体素小图标与像素图标
 │   ├── hooks/
