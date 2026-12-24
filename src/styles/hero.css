@@ -139,14 +139,6 @@
   border-top: 1px solid var(--line);
   width: 100%;
 }
-.hero__tagline {
-  margin: 0;
-  max-width: 560px;
-  font-size: 19px;
-  letter-spacing: 0.06em;
-  color: rgba(238, 241, 237, 0.86);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95), 0 0 4px rgba(0, 0, 0, 0.9);
-}
 .hero__contact {
   position: absolute;
   left: 50%;

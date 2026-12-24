@@ -9,7 +9,6 @@ export const profile = {
   nameCn: '',
   role: '业余爱好者 / 自学中',
   roleEn: 'HOBBYIST & SELF-TAUGHT',
-  tagline: '让 AI 搭把手，也留一半给自己动手。',
   heroBadge: 'PLAYER ONLINE · 在读自学中',
   location: '广州 / GUANGZHOU',
   availability: 'LEARNING · MAKING · SHARING',

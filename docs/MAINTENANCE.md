@@ -12,7 +12,7 @@
 |---|---|---|
 | 邮箱、GitHub 链接、所在城市 | `src/data/portfolio.js` | `profile` 里的 `email` / `github` / `location` |
 | 首屏大标题（A NEW / PLAYER?!） | `src/components/Hero.jsx` | 两个 `<DepthText text="..." />` 的 `text` 属性 |
-| 首屏标语（tagline）、顶部 badge | `src/data/portfolio.js` | `profile.tagline`、`profile.heroBadge` |
+| 首屏顶部 badge | `src/data/portfolio.js` | `profile.heroBadge` |
 | 关于我介绍正文 | `src/data/portfolio.js` | `profile.intro`（数组，每字符串是一段） |
 | NOW 当前状态一句话 | `src/data/portfolio.js` | `profile.now` |
 | 四个小指标（LV.18、在读、自学…） | `src/data/portfolio.js` | `profile.stats` |

@@ -267,7 +267,6 @@ function Hero({ onJump }) {
             </span>
           </h1>
           <div className="hero__subrow">
-            <p className="hero__tagline">{profile.tagline}</p>
             <button className="btn btn--solid hero__contact" onClick={() => onJump('works')} title="看看实验室里现在有什么">
               <span>ENTER THE LAB</span>
               <span className="btn__arrow">↓</span>
