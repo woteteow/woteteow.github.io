@@ -23,7 +23,7 @@ export const profile = {
   ],
   now: '2026.12 · 刚搭完这个个人网站，正在慢慢把它改成自己喜欢的样子。',
   stats: [
-    { value: 'LV.1', suffix: '', label: 'PLAYER LEVEL', labelCn: '新玩家等级' },
+    { value: 'LV.18', suffix: '', label: 'PLAYER LEVEL', labelCn: '新玩家等级' },
     { value: '在读', suffix: '', label: 'STATUS', labelCn: '当前身份' },
     { value: '自学', suffix: '', label: 'GROWTH MODE', labelCn: '成长方式' },
     { value: '∞', suffix: '', label: 'CURIOSITY', labelCn: '好奇心储量' },
