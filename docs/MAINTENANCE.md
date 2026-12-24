@@ -15,7 +15,8 @@
 | 首屏标语（tagline）、顶部 badge | `src/data/portfolio.js` | `profile.tagline`、`profile.heroBadge` |
 | 关于我介绍正文 | `src/data/portfolio.js` | `profile.intro`（数组，每字符串是一段） |
 | NOW 当前状态一句话 | `src/data/portfolio.js` | `profile.now` |
-| 四个小指标（LV.1、在读、自学…） | `src/data/portfolio.js` | `profile.stats` |
+| 四个小指标（LV.18、在读、自学…） | `src/data/portfolio.js` | `profile.stats` |
+| 页脚版权行 | `src/components/Contact.jsx` | `contact__footer-left` 里的文字 |
 | 成长日志（PLAYER LOG） | `src/data/portfolio.js` | `profile.timeline` |
 | 作品卡片（第 1 张网站卡） | `src/data/portfolio.js` | `works` 数组第 1 项（`title`、`titleCn`、`desc`、`tags`） |
 | 「未解锁存档」卡（第 2 张） | `src/data/portfolio.js` | `works` 数组里 `kind: 'locked'` 的那一项 |

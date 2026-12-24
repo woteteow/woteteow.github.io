@@ -86,7 +86,7 @@ function Contact({ onJump }) {
       <div className="contact__footer shell">
         <div className="contact__footer-left">
           <VoxelMark size={18} />
-          <span className="mono-tag">© 2026 {profile.name} — ALL RIGHTS RESERVED</span>
+          <span className="mono-tag">© 2026 {profile.name} — 保留所有权利 · ALL RIGHTS RESERVED</span>
         </div>
         <button className="contact__top-btn mono-tag" onClick={() => onJump('hero')}>
           BACK TO TOP ↑

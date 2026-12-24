@@ -1,9 +1,23 @@
 # Te_TTET — New Player Lab
 
 在读自学新玩家的个人实验室网站（Minecraft 体素意象 × 克莱因蓝暗色视觉）。
-线上地址（部署后生效）：`https://woteteow.github.io/`
+官方网站：**https://woteteow.github.io/**
 
 > 想看「我想改一句介绍 / 换个工具标签 / 加张作品图该去哪改」，请直接看 **[docs/MAINTENANCE.md](./docs/MAINTENANCE.md)**。
+
+## 版权与使用说明（Copyright & Usage）
+
+**Copyright © 2026 Te_TTET. All Rights Reserved.（保留所有权利）**
+
+本仓库将源码公开在 GitHub，目的是记录学习与展示实现方式，**并不代表以 MIT / Apache 等开源许可证放弃版权**（本仓库未附加开源许可证，默认保留全部权利）。
+
+- **欢迎做的事**：在 GitHub 站内 Fork 学习、阅读源码参考实现思路；如需在文章或项目中借鉴其中思路，欢迎注明作者 `Te_TTET` 并附上原站链接 `https://woteteow.github.io/`。
+- **未经许可请勿做的事**：
+  1. 将本网站整体或大部分页面原样搬运、镜像部署到其他地址；
+  2. 使用或传播个人身份相关内容与素材，包括但不限于个人介绍文案、肖像照片（`public/images/portrait.png`）、Minecraft 皮肤与披风贴图（`skin.png` / `cape.png`）、昵称 `Te_TTET`；
+  3. 将本网站冒充为自己原创的作品，或用于任何商业用途。
+- **原创时间证明**：本项目的首次公开发布与历史修改记录均保存在本仓库的 Git Commit 记录及 GitHub Actions 部署记录中（含服务器时间戳），可作为原创权属凭证。
+- **第三方组件说明**：项目使用的 React、Three.js、GSAP 等第三方依赖遵循其各自原始许可证；首屏立体字等参考过公开前端效果的组件仅用于个人学习展示。
 
 ## 技术栈与构建产物
 
