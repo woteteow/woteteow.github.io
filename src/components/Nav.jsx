@@ -11,7 +11,6 @@ function Nav({ active, stuck, onJump }) {
             <VoxelMark size={24} />
             <span className="nav__brand-text">
               <strong>{profile.name}</strong>
-              <small>HOBBYIST / SELF-TAUGHT</small>
             </span>
           </button>
 

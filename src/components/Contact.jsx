@@ -38,14 +38,9 @@ function Contact({ onJump }) {
     <section id="contact" className="contact">
       <div className="contact__noise" aria-hidden="true" />
       <div className="contact__inner shell">
-        <div className="contact__top reveal">
-          <span className="section-head__num">04 /</span>
-          <span className="mono-tag">CONTACT / SAVE POINT</span>
-          <span className="section-head__rule" />
-        </div>
+        <div className="contact__num section-head__num">04 /</div>
 
         <div className="contact__main reveal">
-          <p className="contact__eyebrow">NO PROJECT REQUIRED — JUST SAY HI</p>
           <h2 className="contact__title">
             <span className="contact__title-mask">
               <span className="contact__title-line">SAY HELLO</span>
@@ -66,17 +61,13 @@ function Contact({ onJump }) {
           <div className="contact__socials">
             {socials.length > 0 ? (
               socials.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="mono-tag">
+                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="mono-tag">
                   {s.label} <em>↗</em>
                 </a>
               ))
             ) : (
               <span className="mono-tag contact__socials-note">社交主页整理中 · 也可以直接发邮件给我交流</span>
             )}
-          </div>
-          <div className="contact__meta mono-tag">
-            <span>{profile.location}</span>
-            <span>{profile.availability}</span>
           </div>
         </div>
       </div>

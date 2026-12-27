@@ -22,10 +22,10 @@ export const profile = {
   ],
   now: '2026.12 · 刚搭完这个个人网站，正在慢慢把它改成自己喜欢的样子。',
   stats: [
-    { value: 'LV.18', suffix: '', label: 'PLAYER LEVEL', labelCn: '新玩家等级' },
-    { value: '在读', suffix: '', label: 'STATUS', labelCn: '当前身份' },
-    { value: '自学', suffix: '', label: 'GROWTH MODE', labelCn: '成长方式' },
-    { value: '∞', suffix: '', label: 'CURIOSITY', labelCn: '好奇心储量' },
+    { value: 'LV.18', suffix: '', label: 'Player Level', labelCn: '新玩家等级' },
+    { value: '在读', suffix: '', label: 'Status', labelCn: '当前身份' },
+    { value: '自学', suffix: '', label: 'Growth Mode', labelCn: '成长方式' },
+    { value: '∞', suffix: '', label: 'Curiosity', labelCn: '好奇心储量' },
   ],
   // 成长存档：写真实发生过的小节点即可，年份可按实际调整
   timeline: [
@@ -37,7 +37,7 @@ export const profile = {
     {
       period: 'ONGOING',
       title: '自学 AI 影像，也保留手动创作',
-      desc: '用即梦生图、剪映剪片段，也开着 Blender 和 Mine-imator 慢慢啃 3D 体素。不追求一步到位，更享受边做边弄懂的过程。',
+      desc: '剪映剪片段，也开着 Blender 和 Mine-imator 慢慢啃 3D 体素。',
     },
     {
       period: 'EARLIER',
@@ -131,7 +131,7 @@ export const capabilities = [
     level: '日常在用',
     title: '现在的工具箱',
     titleEn: 'CURRENT TOOLKIT',
-    desc: '平时真的会打开的家伙事儿：即梦生图找灵感，剪映剪片段，Blender 和 Mine-imator 折腾体素与 3D；做网站和想点子时找 WorkBuddy 搭把手，日常也离不开各种 AI 工具。',
+    desc: '剪映剪片段，Blender 和 Mine-imator 折腾体素与 3D；做网站和想点子时找 WorkBuddy 搭把手，日常也离不开各种 AI 工具。',
     tags: ['即梦', '剪映', 'Blender', 'Mine-imator', 'WorkBuddy', '部分 AI 工具'],
   },
   {
@@ -140,7 +140,7 @@ export const capabilities = [
     level: '点亮中',
     title: '正在学的技能',
     titleEn: 'LEARNING RIGHT NOW',
-    desc: '正在啃、还没完全吃透的东西。允许自己暂时半吊子，先做出能看的效果，再一点点把细节磨顺。',
+    desc: '在学编程，使用AI，提升剪辑技巧，自媒体运营',
     tags: ['Blender 建模', '体素与 3D 动画', 'AI 影像生成', '网页与交互'],
   },
   {
@@ -149,7 +149,7 @@ export const capabilities = [
     level: '长期热爱',
     title: '审美与兴趣点',
     titleEn: 'TASTE & INTERESTS',
-    desc: '不用别人催也会主动去看、去存参考的方向。希望以后做出来的东西里，都藏着这些小小的偏好。',
+    desc: '酷爱粒子科技风，像素，钻研一些个人设计',
     tags: ['Minecraft', '体素与像素', '克莱因蓝', '生成式视觉'],
   },
 ]

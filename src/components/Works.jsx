@@ -20,12 +20,7 @@ function Works({ onJump }) {
   return (
     <section id="works" className="section section--works">
       <div className="shell">
-        <SectionHead
-          num="02"
-          en="LAB / SPAWN POINT"
-          cn="实验室 · 作品与存档"
-          note="这里只放自己真正动手做过、也敢拿给你看的东西——个人的、团队的一起记，剩下的还在慢慢练。"
-        />
+        <SectionHead num="02" en="LAB" cn="实验室 · 作品与存档" />
 
         <div className="works__grid">
           {labWorks.map((work) => (
@@ -38,7 +33,6 @@ function Works({ onJump }) {
                   <div className="media-curtain" aria-hidden="true" />
                   <Corners />
                   <span className="work-card__id">{work.id}</span>
-                  <span className="locked-card__top-tag mono-tag">ADVANCEMENT LOCKED</span>
 
                   <div className="locked-card__main">
                     <svg className="locked-card__lock" viewBox="0 0 16 18" shapeRendering="crispEdges" aria-hidden="true">
@@ -46,7 +40,6 @@ function Works({ onJump }) {
                       <path fill="#5c82ff" d="M5 1h6v1h2v6h-2V4H5v4H3V2h2zM1 8h14v9H1z" />
                       <path fill="#0b1020" d="M7 10h2v2H9v2H7v-2H6v-2z" />
                     </svg>
-                    <span className="locked-card__kicker mono-tag">LOCAL SAVE · 暂未公开</span>
                     <h4 className="locked-card__title">作品还粗糙，先不好意思放出来</h4>
                     {work.descLines?.map((line, idx) => (
                       <p className="locked-card__text" key={idx}>{line}</p>
@@ -55,7 +48,7 @@ function Works({ onJump }) {
 
                   <div className="locked-card__foot mono-tag">
                     <span className="locked-card__hint-dot" />
-                    <span>{work.unlockHint}</span>
+                    <span>{work.unlockHint?.replace(/^UNLOCK CONDITION\s*\/\s*/, '')}</span>
                   </div>
                 </div>
               ) : (
@@ -79,18 +72,10 @@ function Works({ onJump }) {
                   <div className="media-curtain" aria-hidden="true" />
                   <Corners />
                   <span className="work-card__id">{work.id}</span>
-                  <span className="work-card__view">OPEN LOG ↗</span>
                 </div>
               )}
               <div className="work-card__meta">
-                <div>
-                  <h3>{work.title}</h3>
-                  <p>{work.titleCn}</p>
-                </div>
-                <div className="work-card__tags">
-                  <span className="mono-tag">{work.category}</span>
-                  <span className="mono-tag">{work.year}</span>
-                </div>
+                <h3>{work.title}</h3>
               </div>
             </article>
           ))}
@@ -101,19 +86,14 @@ function Works({ onJump }) {
         <div className="modal" onClick={() => setSelected(null)} role="dialog" aria-modal="true">
           <div className="modal__panel" onClick={(e) => e.stopPropagation()}>
             <div className="modal__bar">
-              <span className="mono-tag">LAB LOG / {selected.id} — {selected.category}</span>
               <button className="modal__close" onClick={() => setSelected(null)}>CLOSE ✕</button>
             </div>
             <img src={selected.image} alt={selected.titleCn} className={selected.ui ? 'ui-shot' : undefined} />
             <div className="modal__body">
               <div>
                 <h3>{selected.title}</h3>
-                <p>{selected.titleCn} · {selected.year}</p>
               </div>
               <p className="modal__desc">{selected.desc}</p>
-              <div className="modal__tags">
-                {selected.tags.map((t) => <span key={t} className="mono-tag">{t}</span>)}
-              </div>
               {selected.kind === 'site' && (
                 <button
                   className="btn btn--solid modal__action"

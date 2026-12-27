@@ -85,10 +85,10 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
       gsap.set(q('.hero__depth-item'), { y: 130, opacity: 0 })
       gsap.set(q('.hero__eyebrow'), { y: 28, opacity: 0 })
       gsap.set(q('.hero__eyebrow-line'), { scaleX: 0, transformOrigin: '0% 50%' })
-      gsap.set(q('.hero__top-meta .mono-tag'), { y: -20, opacity: 0 })
       gsap.set(q('.hero__subrow'), { y: 52, opacity: 0 })
       gsap.set(q('.hero__bottom > *'), { y: 26, opacity: 0 })
-      gsap.set(q('.avatar-3d'), { y: 140, scale: 1.12, opacity: 0 })
+      const avatarTargets = q('.avatar-3d')
+      if (avatarTargets.length) gsap.set(avatarTargets, { y: 140, scale: 1.12, opacity: 0 })
       gsap.set(q('.nav'), { y: -36, opacity: 0 })
 
       // ---------- Hero opening sequence ----------
@@ -154,16 +154,6 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
           heroStart + 0.2
         )
         .to(
-          q('.avatar-3d'),
-          { y: 0, scale: 1, opacity: 1, duration: 2.2, ease: 'silk', clearProps: 'transform,opacity' },
-          heroStart + 0.05
-        )
-        .to(
-          q('.hero__top-meta .mono-tag'),
-          { y: 0, opacity: 1, duration: 1.2, stagger: 0.12, ease: 'silk', clearProps: 'transform,opacity' },
-          heroStart + 0.32
-        )
-        .to(
           q('.hero__subrow'),
           { y: 0, opacity: 1, duration: 1.5, ease: 'silk', clearProps: 'transform,opacity' },
           heroStart + 0.55
@@ -173,6 +163,13 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
           { y: 0, opacity: 1, duration: 1.2, stagger: 0.1, ease: 'silk', clearProps: 'transform,opacity' },
           heroStart + 0.72
         )
+      if (avatarTargets.length) {
+        intro.to(
+          avatarTargets,
+          { y: 0, scale: 1, opacity: 1, duration: 2.2, ease: 'silk', clearProps: 'transform,opacity' },
+          heroStart + 0.05
+        )
+      }
       // Release scroll lock & remove shutter DOM as soon as the curtain finishes lifting
       // (not at the end of all hero tweens).
       intro.add(() => {
@@ -189,42 +186,28 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
           scrollTrigger: { trigger: head, start: 'top 82%', once: true },
         })
         tl.fromTo(
-          head.querySelector('.section-head__rule'),
-          { scaleX: 0 },
-          { scaleX: 1, duration: 1.6, ease: 'silk', clearProps: 'transform' },
+          head.querySelector('.section-head__num'),
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.1, ease: 'silk', clearProps: 'transform,opacity' },
           0
+        ).fromTo(
+          enWords,
+          { yPercent: 120 },
+          {
+            yPercent: 0,
+            duration: 1.35,
+            stagger: 0.11,
+            ease: 'silk',
+            force3D: true,
+            clearProps: 'transform',
+          },
+          0.05
+        ).fromTo(
+          head.querySelector('.section-head__title'),
+          { yPercent: 130 },
+          { yPercent: 0, duration: 1.4, ease: 'silk', clearProps: 'transform' },
+          0.45
         )
-          .fromTo(
-            head.querySelectorAll('.section-head__num, .section-head__meta .mono-tag'),
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'silk', clearProps: 'transform,opacity' },
-            0
-          )
-          .fromTo(
-            enWords,
-            { yPercent: 120 },
-            {
-              yPercent: 0,
-              duration: 1.35,
-              stagger: 0.11,
-              ease: 'silk',
-              force3D: true,
-              clearProps: 'transform',
-            },
-            0.05
-          )
-          .fromTo(
-            head.querySelector('.section-head__title'),
-            { yPercent: 130 },
-            { yPercent: 0, duration: 1.4, ease: 'silk', clearProps: 'transform' },
-            0.45
-          )
-          .fromTo(
-            head.querySelector('.section-head__note'),
-            { x: 40, opacity: 0 },
-            { x: 0, opacity: 1, duration: 1.4, ease: 'silk', clearProps: 'transform,opacity' },
-            0.58
-          )
       })
 
       // ---------- Profile ----------
@@ -277,18 +260,6 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
           profileSection.querySelector('.timeline__rows'),
           Array.from(profileSection.querySelectorAll('.profile-glow--row')),
           { y: 60, scale: 1, stagger: 0.12, start: 'top 90%' }
-        )
-        gsap.fromTo(
-          profileSection.querySelector('.timeline__head'),
-          { opacity: 0, x: -24 },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 1.1,
-            ease: 'silk',
-            clearProps: 'transform,opacity',
-            scrollTrigger: { trigger: profileSection.querySelector('.timeline'), start: 'top 88%', once: true },
-          }
         )
       }
 
@@ -349,7 +320,7 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
       const toolchain = q('.toolchain')[0]
       if (toolchain) {
         gsap.fromTo(
-          toolchain.querySelectorAll('.toolchain__label, .toolchain__list span'),
+          toolchain.querySelectorAll('.toolchain__list span'),
           { y: 24, opacity: 0 },
           {
             y: 0,
@@ -369,19 +340,12 @@ export function usePortfolioMotion(appRef, { hasIntro, onIntroComplete }) {
         const contactTl = gsap.timeline({
           scrollTrigger: { trigger: contact, start: 'top 72%', once: true },
         })
-        contactTl
-          .fromTo(
-            contact.querySelectorAll('.contact__top .section-head__num, .contact__top .mono-tag'),
-            { y: 22, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: 'silk', clearProps: 'transform,opacity' },
-            0
-          )
-          .fromTo(
-            contact.querySelector('.contact__top .section-head__rule'),
-            { scaleX: 0 },
-            { scaleX: 1, duration: 1.5, ease: 'silk', clearProps: 'transform' },
-            0
-          )
+        contactTl.fromTo(
+          contact.querySelector('.contact__num'),
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1.1, ease: 'silk', clearProps: 'transform,opacity' },
+          0
+        )
 
         contact.querySelectorAll('.contact__title-line').forEach((line, i) => {
           const at = 0.1 + i * 0.18

@@ -124,7 +124,6 @@ function Hero({ onJump }) {
   const reduceMotion =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const introDelay = reduceMotion ? 0 : 800
-  const cityEn = (profile.location.split('/')[1] || profile.location).trim()
 
   useEffect(() => {
     let alive = true
@@ -257,11 +256,6 @@ function Hero({ onJump }) {
       </div>
 
       <div className="hero__content shell">
-        <div className="hero__top-meta">
-          <span className="mono-tag"><i className="dot" /> {profile.heroBadge}</span>
-          <span className="mono-tag">SECTOR 01 / {cityEn}</span>
-        </div>
-
         <div className="hero__main">
           <div className="hero__eyebrow" ref={eyebrowRef}>
             <span className="hero__eyebrow-line" />
@@ -291,8 +285,6 @@ function Hero({ onJump }) {
             </span>
             <span>SCROLL TO EXPLORE</span>
           </button>
-          <div className="hero__coords mono-tag">X: 032 &nbsp; Y: 064 &nbsp; Z: -16</div>
-          <div className="hero__index mono-tag">BUILD · GENERATE · EVOLVE</div>
         </div>
       </div>
     </section>

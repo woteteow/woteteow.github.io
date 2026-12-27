@@ -9,6 +9,7 @@
   font-size: 13px;
   color: var(--accent);
   letter-spacing: 0.08em;
+  margin-bottom: 18px;
 }
 .section-head__rule { flex: 1; height: 1px; background: var(--line); transform-origin: 0 50%; }
 .section-head__en {

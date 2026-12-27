@@ -153,33 +153,19 @@
 .work-card__media:hover .work-card__view,
 .work-card__media:focus-visible .work-card__view { opacity: 1; transform: none; }
 .work-card__meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
   padding: 20px 2px 0;
 }
 .work-card__meta h3 {
-  margin: 0 0 6px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.work-card__meta p { margin: 0; font-size: 13px; color: var(--text-dim); }
-.work-card__tags { display: flex; gap: 18px; padding-top: 6px; white-space: nowrap; }
-.work-card__tags .mono-tag { font-size: 10px; }
 
-/* Narrow 3-up card: stack meta under the preview so nothing feels cramped */
-.work-card--third .work-card__meta {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding-top: 14px;
-}
+/* Narrow 3-up card: quiet title under the preview */
+.work-card--third .work-card__meta { padding-top: 14px; }
 .work-card--third .work-card__meta h3 { font-size: 18px; }
-.work-card--third .work-card__meta p { font-size: 12.5px; }
-.work-card--third .work-card__tags { flex-wrap: wrap; gap: 12px; padding-top: 0; }
 
 /* Modal */
 .modal {

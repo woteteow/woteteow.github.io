@@ -30,12 +30,7 @@ function Profile() {
   return (
     <section id="profile" className="section section--profile">
       <div className="shell">
-        <SectionHead
-          num="01"
-          en="PLAYER PROFILE / ABOUT"
-          cn="关于我"
-          note="在读，也在自学。比起一份漂亮的履历，这里更像我的角色属性面板。"
-        />
+        <SectionHead num="01" en="PLAYER PROFILE" cn="关于我" />
 
         <div className="profile__grid">
           <div className="profile__visual reveal">
@@ -43,13 +38,8 @@ function Profile() {
               <div className="media-frame profile__portrait">
                 <img src="./images/portrait.png" alt={`${profile.nameCn || profile.name} 人物形象`} loading="lazy" decoding="async" fetchpriority="low" />
                 <div className="media-curtain" aria-hidden="true" />
-                <span className="media-frame__badge">FIG. 01</span>
               </div>
             </BorderGlow>
-            <div className="profile__caption mono-tag">
-              <span>PORTRAIT / STUDY</span>
-              <span>320 × 384 PX</span>
-            </div>
           </div>
 
           <div className="profile__info">
@@ -59,9 +49,7 @@ function Profile() {
                 <BorderGlow {...GLOW_PROPS} borderRadius={20} className="profile-glow">
                   <div className="profile-glow__body profile-glow__body--intro">
                     <div className="profile__name-block">
-                      <span className="mono-tag profile__kicker">IDENTITY</span>
                       <h3>{profile.name}{profile.nameCn && <em> / {profile.nameCn}</em>}</h3>
-                      <p className="profile__role">{profile.roleEn} — {profile.role}</p>
                     </div>
                     <div className="profile__intro">
                       {profile.intro.map((p, i) => <p key={i}>{p}</p>)}
@@ -79,7 +67,6 @@ function Profile() {
               <div className="profile__contact reveal">
                 <BorderGlow {...GLOW_PROPS} borderRadius={16} className="profile-glow profile-glow--cell">
                   <div className="profile__contact-item">
-                    <span className="mono-tag">EMAIL</span>
                     <button className="profile__copy" onClick={copyEmail} title="点击复制邮箱">
                       <span>{profile.email}</span>
                       <em>{copied ? 'COPIED ✓' : 'COPY'}</em>
@@ -88,7 +75,6 @@ function Profile() {
                 </BorderGlow>
                 <BorderGlow {...GLOW_PROPS} borderRadius={16} className="profile-glow profile-glow--cell">
                   <div className="profile__contact-item">
-                    <span className="mono-tag">GITHUB</span>
                     <a
                       className="profile__contact-value profile__mailto"
                       href={profile.github}
@@ -102,13 +88,11 @@ function Profile() {
                 </BorderGlow>
                 <BorderGlow {...GLOW_PROPS} borderRadius={16} className="profile-glow profile-glow--cell">
                   <div className="profile__contact-item">
-                    <span className="mono-tag">BASE</span>
                     <span className="profile__contact-value">{profile.location}</span>
                   </div>
                 </BorderGlow>
                 <BorderGlow {...GLOW_PROPS} borderRadius={16} className="profile-glow profile-glow--cell">
                   <div className="profile__contact-item">
-                    <span className="mono-tag">STATUS</span>
                     <span className="profile__contact-value profile__status">{profile.statusCn}</span>
                   </div>
                 </BorderGlow>
@@ -130,7 +114,6 @@ function Profile() {
         </div>
 
         <div className="timeline reveal">
-          <div className="timeline__head mono-tag">PLAYER LOG / 成长存档</div>
           <div className="timeline__rows">
             {profile.timeline.map((item) => (
               <BorderGlow {...GLOW_PROPS} borderRadius={16} className="profile-glow profile-glow--row" key={item.period}>
