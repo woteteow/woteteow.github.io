@@ -7,7 +7,7 @@
 
 ## 版权与使用说明（Copyright & Usage）
 
-**Copyright © 2026 Te_TTET. All Rights Reserved.（保留所有权利）**
+**Copyright © 2026 Te_TTET. All Rights Reserved，except where otherwise noted**
 
 本仓库将源码公开在 GitHub，目的是记录学习与展示实现方式，**并不代表以 MIT / Apache 等开源许可证放弃版权**（本仓库未附加开源许可证，默认保留全部权利）。
 
